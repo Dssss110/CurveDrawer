@@ -7,7 +7,6 @@ import java.util.List;
 
 /**
  * 主程序入口 - 负责UI布局和事件处理
- * 体现"关注点分离"设计原则
  */
 public class CurveDrawer extends Frame implements ActionListener, MouseListener, MouseMotionListener {
     
@@ -206,15 +205,13 @@ public class CurveDrawer extends Frame implements ActionListener, MouseListener,
     public void mouseDragged(MouseEvent e) {
         mouseCurrent = new Point(e.getX(), e.getY());
         
-        // 终极修复：在 DRAG_POINT 模式下，只更新控制点，不重新计算曲线
+        // 在 DRAG_POINT 模式下，更新控制点并重新计算曲线
         if (selectedPointIndex != -1 && selectedPointIndex < controlPoints.size()) {
             Point2D mathPoint = transformer.toMathCoordinates(e.getX(), e.getY());
             controlPoints.set(selectedPointIndex, mathPoint);
             
-            // 只在非 DRAG_POINT 模式下调用 updateCurve()
-            if (currentMode != DrawMode.DRAG_POINT) {
-                updateCurve();
-            }
+            // 总是调用 updateCurve() 来重新计算当前模式的曲线
+            updateCurve();
             
             repaint(); // 强制重绘
         }

@@ -9,11 +9,13 @@ import java.util.List;
  */
 public class CurveRenderer {
     private Graphics offscreenGraphics;
+    private Image offscreenImage;
     
     /**
      * 设置双缓冲图像
      */
     public void setOffscreenBuffer(Image image) {
+        this.offscreenImage = image;  // <-- 加这一行
         if (image != null) {
             this.offscreenGraphics = image.getGraphics();
         }
@@ -169,13 +171,9 @@ public class CurveRenderer {
      * 复制到屏幕
      */
     public void copyToScreen(Graphics g) {
-        if (offscreenGraphics == null || g == null) return;
-        // 使用当前Frame的尺寸
-        g.setColor(Color.WHITE);
-        g.fillRect(0, 0, 800, 600);
-        // 简化复制逻辑
-        g.setColor(Color.BLACK);
-        g.drawRect(0, 0, 799, 599);
+        if (offscreenImage == null || g == null) return;
+        // 真正把缓冲区画到屏幕上
+        g.drawImage(offscreenImage, 0, 0, null);
     }
     
     private boolean isValidPoint(java.awt.Point p) {

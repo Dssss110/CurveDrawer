@@ -1,6 +1,7 @@
 # Curve Drawing Tool - 计算几何大作业
 
 一个模块化的交互式曲线绘制工具，采用分层架构设计。
+GitHub链接：https://github.com/Dssss110/CurveDrawer
 
 ## 📦 项目架构（分层设计）
 
